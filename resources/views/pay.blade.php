@@ -19,46 +19,43 @@
 @endpush
 
 @section('body')
-<div class="min-h-full liquid-bg flex flex-col">
-    <div class="liquid-orb-1" aria-hidden="true"></div>
-    <div class="liquid-orb-2" aria-hidden="true"></div>
+<div class="min-h-full pay-canvas flex flex-col">
     @if ($order->environment === \App\Models\Order::SANDBOX)
-        <div class="relative z-10 bg-amber-100/90 backdrop-blur px-4 py-2 text-center text-xs sm:text-sm font-bold text-amber-900">PROVIDER SANDBOX TEST — no live payment</div>
+        <div class="bg-amber-100 border-b border-amber-200 px-4 py-2 text-center text-xs sm:text-sm font-bold text-amber-900">PROVIDER SANDBOX TEST — no live payment</div>
     @endif
     @if ($order->subscription_invoice_id)
-        <a class="relative z-10 mx-auto mt-4 btn btn-secondary" href="{{ route('billing.show', $order->subscription_invoice_id) }}">Back to subscription invoice</a>
+        <a class="mx-auto mt-4 btn btn-secondary" href="{{ route('billing.show', $order->subscription_invoice_id) }}">Back to subscription invoice</a>
     @endif
-    <div class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6 md:p-8">
-        <div class="w-full max-w-3xl glass-card-3d rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
+    <div class="flex-1 flex items-center justify-center p-3 sm:p-6 md:p-8">
+        <div class="w-full max-w-3xl card-3d rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-5">
 
             {{-- Summary --}}
-            <div class="md:col-span-2 relative glass-panel-dark text-white p-5 sm:p-7 flex flex-col overflow-hidden">
-                <div class="hero-gradient absolute inset-0 opacity-80"></div>
-                <div class="relative flex items-center justify-between gap-3">
-                    <div class="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-md">
+            <div class="md:col-span-2 relative panel-3d-dark text-white p-5 sm:p-7 flex flex-col">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="inline-flex items-center rounded-xl bg-white px-3 py-1.5 border-b-2 border-slate-300 shadow-md">
                         <img src="{{ asset('images/happay-logo.png') }}" alt="Happay" class="h-6 sm:h-7 w-auto object-contain select-none">
                     </div>
-                    <span class="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-indigo-200 ring-1 ring-white/15">Secure UPI</span>
+                    <span class="rounded-full bg-indigo-500/20 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 border border-indigo-400/30">Secure UPI</span>
                 </div>
 
-                <div class="relative mt-6 sm:mt-8">
-                    <div class="text-[11px] uppercase tracking-wider text-slate-400">Amount to pay</div>
-                    <div class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">₹{{ $amount }}</div>
+                <div class="mt-6 sm:mt-8">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Amount to pay</div>
+                    <div class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white">₹{{ $amount }}</div>
                     @if ($order->note)<div class="mt-2 text-xs sm:text-sm text-slate-300 break-words">{{ $order->note }}</div>@endif
                 </div>
 
-                <dl class="relative mt-6 sm:mt-8 space-y-2.5 text-xs sm:text-sm rounded-2xl bg-white/5 p-3.5 ring-1 ring-white/10">
-                    <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">Order ID</dt><dd class="font-mono text-[11px] sm:text-xs text-slate-200 truncate">{{ $order->order_no }}</dd></div>
+                <dl class="mt-6 sm:mt-7 space-y-2.5 text-xs sm:text-sm rounded-2xl summary-3d-box p-4">
+                    <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">Order ID</dt><dd class="font-mono text-[11px] sm:text-xs text-slate-100 truncate">{{ $order->order_no }}</dd></div>
                     @if ($order->customer_name)
-                        <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">Customer</dt><dd class="text-slate-200 truncate">{{ $order->customer_name }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">Customer</dt><dd class="text-slate-100 truncate">{{ $order->customer_name }}</dd></div>
                     @endif
                     @if ($order->paymentAccount->upi_id)
-                        <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">UPI ID</dt><dd class="font-mono text-[11px] sm:text-xs text-slate-200 truncate">{{ $order->paymentAccount->upi_id }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-400 shrink-0">UPI ID</dt><dd class="font-mono text-[11px] sm:text-xs text-slate-100 truncate">{{ $order->paymentAccount->upi_id }}</dd></div>
                     @endif
                 </dl>
 
                 @if ($order->isPending())
-                    <div class="relative mt-5 md:mt-auto pt-4 sm:pt-6 flex items-center gap-3.5">
+                    <div class="mt-5 md:mt-auto pt-4 sm:pt-6 flex items-center gap-3.5">
                         <div class="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0">
                             <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
                                 <circle cx="18" cy="18" r="16" fill="none" stroke="rgb(255 255 255 / .12)" stroke-width="3" />
@@ -75,7 +72,7 @@
             </div>
 
             {{-- Action area --}}
-            <div class="md:col-span-3 p-5 sm:p-7 flex flex-col">
+            <div class="md:col-span-3 p-5 sm:p-7 flex flex-col bg-white">
                 @if ($order->status === 'paid')
                     <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
                         <div class="pop grid place-items-center w-20 h-20 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/30">
@@ -185,7 +182,7 @@
 
                     <div class="mt-4 flex flex-wrap justify-center gap-1.5 sm:gap-2">
                         @foreach ($apps as [$name, $scheme, $color, $logo])
-                            <span class="rounded-full glass-pill px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold {{ $color }} flex items-center gap-1.5">
+                            <span class="rounded-full pill-3d px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold {{ $color }} flex items-center gap-1.5">
                                 <img src="{{ asset($logo) }}" class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-sm" alt="{{ $name }}">{{ $name }}
                             </span>
                         @endforeach
@@ -193,20 +190,20 @@
 
                     {{-- On phones, open the UPI app directly --}}
                     <div class="md:hidden mt-5 space-y-2.5">
-                        <div class="flex items-center gap-3 text-[11px] text-slate-400"><span class="h-px flex-1 bg-slate-200/80"></span>OR PAY ON THIS PHONE<span class="h-px flex-1 bg-slate-200/80"></span></div>
-                        <a href="{{ $order->upiIntentUrl() }}" class="btn btn-primary btn-lg w-full shadow-lg shadow-indigo-500/25"><x-icon name="phone" class="w-5 h-5" /> Pay ₹{{ $amount }} with UPI app</a>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-400 font-medium"><span class="h-px flex-1 bg-slate-200"></span>OR PAY ON THIS PHONE<span class="h-px flex-1 bg-slate-200"></span></div>
+                        <a href="{{ $order->upiIntentUrl() }}" class="btn btn-primary btn-lg w-full btn-3d-primary"><x-icon name="phone" class="w-5 h-5" /> Pay ₹{{ $amount }} with UPI app</a>
                         <div class="grid grid-cols-3 gap-2">
                             @foreach (array_slice($apps, 0, 3) as [$name, $scheme, $color, $logo])
-                                <a href="{{ $order->upiIntentUrl($scheme) }}" class="btn btn-secondary text-xs font-bold {{ $color }} flex items-center justify-center gap-1 px-2">
+                                <a href="{{ $order->upiIntentUrl($scheme) }}" class="btn btn-secondary pill-3d text-xs font-bold {{ $color }} flex items-center justify-center gap-1 px-2">
                                     <img src="{{ asset($logo) }}" class="w-4 h-4 rounded-sm" alt="{{ $name }}">{{ $name }}
                                 </a>
                             @endforeach
                         </div>
                     </div>
 
-                    <div class="mt-5 flex items-center justify-between gap-3 rounded-2xl glass-tile px-4 py-3">
+                    <div class="mt-5 flex items-center justify-between gap-3 rounded-2xl tile-3d px-4 py-3">
                         <div class="min-w-0">
-                            <div class="text-[11px] text-slate-500">Or pay to UPI ID</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Or pay to UPI ID</div>
                             <div class="font-mono text-xs sm:text-sm font-semibold text-slate-900 truncate">{{ $order->paymentAccount->upi_id }}</div>
                         </div>
                         <x-copy :text="$order->paymentAccount->upi_id" />
