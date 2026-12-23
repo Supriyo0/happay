@@ -1,6 +1,113 @@
-@keyframes pop { 0% { transform: scale(.4); opacity: 0 } 70% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
-@keyframes draw { to { stroke-dashoffset: 0 } }
-.pop { animation: pop .5s cubic-bezier(.2,.9,.3,1.2) both }
-.draw { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .45s .3s ease-out forwards }
-.hero-gradient { background: radial-gradient(400px circle at 0% 0%, rgb(79 70 229 / .6), transparent 60%); }
+@keyframes pop {
+    0% { transform: scale(.4); opacity: 0; }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+@keyframes floatOrb {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+}
+@keyframes floatOrbReverse {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-22px, 20px, 0) scale(1.08); }
+}
+
+.pop { animation: pop .5s cubic-bezier(.2,.9,.3,1.2) both; }
+.draw { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .45s .3s ease-out forwards; }
 .ring-transition { transition: stroke-dashoffset 1s linear; }
+
+/* Liquid Glass Canvas */
+.liquid-bg {
+    position: relative;
+    background: radial-gradient(circle at 15% 15%, #e0e7ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+    overflow-x: hidden;
+}
+.liquid-orb-1 {
+    position: fixed;
+    top: -80px;
+    left: -80px;
+    width: 340px;
+    height: 340px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.12) 65%, transparent 75%);
+    filter: blur(42px);
+    animation: floatOrb 11s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+.liquid-orb-2 {
+    position: fixed;
+    bottom: -90px;
+    right: -70px;
+    width: 380px;
+    height: 380px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.25), rgba(79, 70, 229, 0.18) 60%, transparent 75%);
+    filter: blur(48px);
+    animation: floatOrbReverse 13s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 3D Liquid Glass Main Card */
+.glass-card-3d {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 28px 65px -16px rgba(15, 23, 42, 0.22),
+        0 10px 24px -8px rgba(79, 70, 229, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 3D Midnight Summary Panel */
+.glass-panel-dark {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 27, 75, 0.94) 55%, rgba(15, 23, 42, 0.98) 100%);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08);
+}
+.hero-gradient {
+    background:
+        radial-gradient(360px circle at 10% 0%, rgba(79, 70, 229, 0.55), transparent 60%),
+        radial-gradient(280px circle at 90% 100%, rgba(6, 182, 212, 0.28), transparent 60%);
+}
+
+/* 3D Elevated QR Pedestal */
+.qr-3d-pedestal {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 20px 38px -12px rgba(15, 23, 42, 0.16),
+        0 6px 14px -4px rgba(79, 70, 229, 0.12),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+}
+@media (hover: hover) {
+    .qr-3d-pedestal:hover {
+        transform: translateY(-3px) scale(1.015);
+        box-shadow:
+            0 26px 46px -12px rgba(15, 23, 42, 0.2),
+            0 10px 20px -4px rgba(79, 70, 229, 0.18),
+            inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
+}
+
+/* Liquid Glass Inner Tiles */
+.glass-tile {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-pill {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
