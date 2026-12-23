@@ -98,7 +98,12 @@ composer run test
 
 ---
 
-## Ownership
+## Ownership & Contact
 
-**Happy Pay (Happay)** — Owned by **The Cloud Link**, a unit by **Siddhi Vinayak**.
+- **Platform:** Happy Pay (Happay)
+- **Technology Unit:** [The Cloud Link](https://www.thecloudlink.in/) — *Connecting Ideas. Creating Technology.*
+- **Parent Organisation:** [Siddhi Vinayak](https://sv.thecloudlink.in/) (Proprietorship · Rajpur Sonarpur, West Bengal)
+- **Support Email:** `hiisupriya@gmail.com` · **Organisation Email:** `org.siddhivinayak@gmail.com`
+- **Phone / WhatsApp:** `+91 95471 10730` (`https://wa.me/919547110730`)
+
 All rights reserved.

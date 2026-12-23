@@ -5,7 +5,7 @@
 @section('content')
     <section>
         <h2>Using the service</h2>
-        <p>{{ \App\Models\BillingSetting::whereKey(1)->value('legal_name') ?: 'The operator of this site' }} provides {{ config('app.name') }} for merchants to create payment links, track orders and receive payment updates. By using the service, you agree to these terms.</p>
+        <p>{{ \App\Models\BillingSetting::whereKey(1)->value('legal_name') ?: 'The Cloud Link (a unit of Siddhi Vinayak, Rajpur Sonarpur, West Bengal)' }} provides {{ config('app.name') }} for merchants to create payment links, track orders and receive payment updates. By using the service, you agree to these terms.</p>
         <p>Use accounts and payment details you are authorised to manage. Keep your sign-in details, API credentials and webhook signing secrets private. Contact support if you suspect someone else has access.</p>
     </section>
     <section>

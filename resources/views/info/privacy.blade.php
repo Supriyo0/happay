@@ -5,7 +5,7 @@
 @section('content')
     <section>
         <h2>Who handles your information</h2>
-        <p>This policy covers the {{ config('app.name') }} service operated by {{ \App\Models\BillingSetting::whereKey(1)->value('legal_name') ?: 'the operator of this site' }}. A merchant who sells you goods or services also uses your information to fulfil your order. You can contact that merchant using the details on your order or receipt.</p>
+        <p>This policy covers the {{ config('app.name') }} service operated by {{ \App\Models\BillingSetting::whereKey(1)->value('legal_name') ?: 'The Cloud Link (a unit of Siddhi Vinayak, Rajpur Sonarpur, West Bengal)' }}. A merchant who sells you goods or services also uses your information to fulfil your order. You can contact that merchant using the details on your order or receipt.</p>
     </section>
     <section>
         <h2>What we collect and why</h2>
