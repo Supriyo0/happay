@@ -15,6 +15,23 @@
             <p class="mt-1 text-sm text-slate-500">Send these as <span class="kbd">X-Api-Key</span> and <span class="kbd">X-Api-Secret</span> headers. Keep the secret on your server only.</p>
         </div>
         <div class="card p-6 lg:col-span-2 space-y-5">
+            @php $apiBaseUrl = rtrim((string) config('app.url'), '/'); @endphp
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="label">Base URL</label>
+                    <div class="flex gap-2">
+                        <input readonly value="{{ $apiBaseUrl }}" class="input font-mono bg-slate-50">
+                        <x-copy :text="$apiBaseUrl" />
+                    </div>
+                </div>
+                <div>
+                    <label class="label">API v1 Base URL</label>
+                    <div class="flex gap-2">
+                        <input readonly value="{{ $apiBaseUrl }}/api/v1" class="input font-mono bg-slate-50">
+                        <x-copy :text="$apiBaseUrl . '/api/v1'" />
+                    </div>
+                </div>
+            </div>
             <div>
                 <label class="label">API key</label>
                 <div class="flex gap-2">
