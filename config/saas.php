@@ -4,5 +4,5 @@ return [
     'plans' => [
         'full' => ['name' => 'Full access'],
     ],
-    'trial_days' => 14,
+    'trial_days' => 7,
 ];

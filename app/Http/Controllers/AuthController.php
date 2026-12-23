@@ -108,14 +108,15 @@ class AuthController extends Controller
 
         $user = User::create($data + [
             'role' => 'merchant',
-            'approval_status' => 'pending',
+            'approval_status' => 'approved',
         ]);
         $user->regenerateApiCredentials();
+        app(\App\Services\SubscriptionManager::class)->startTrial($user, null, 'Self-signup awaiting ₹9 trial payment');
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')
-            ->with('status', 'Your account is awaiting administrator approval.');
+        return redirect()->route('billing.index')
+            ->with('status', 'Account created! Pay ₹9 for the 7-Day Trial Pass to activate your 7-day trial.');
     }
 
     // ── Logout ────────────────────────────────────────────────────────────────

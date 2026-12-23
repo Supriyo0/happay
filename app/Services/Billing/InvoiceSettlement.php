@@ -21,12 +21,18 @@ class InvoiceSettlement
         if (! $subscription) {
             $subscription = $merchant->subscriptions()->make(['starts_at' => $now]);
         }
+        $isTrialPass = $invoice->plan?->slug === 'trial-pass';
         $base = $from === 'active' && $subscription->ends_at?->greaterThan($now) ? $subscription->ends_at : $now;
-        $end = $invoice->billing_interval === 'yearly' ? $base->addYearNoOverflow() : $base->addMonthNoOverflow();
+        $end = $isTrialPass
+            ? $now->addDays((int) config('saas.trial_days', 7))
+            : ($invoice->billing_interval === 'yearly' ? $base->addYearNoOverflow() : $base->addMonthNoOverflow());
         $subscription->fill([
             'plan_id' => $invoice->plan_id, 'plan_price_id' => $invoice->plan_price_id,
-            'billing_interval' => $invoice->billing_interval, 'status' => 'active',
-            'starts_at' => $subscription->starts_at ?? $now, 'ends_at' => $end,
+            'billing_interval' => $invoice->billing_interval, 'status' => $isTrialPass ? 'trialing' : 'active',
+            'starts_at' => $subscription->starts_at ?? $now,
+            'trial_starts_at' => $isTrialPass ? $now : $subscription->trial_starts_at,
+            'trial_ends_at' => $isTrialPass ? $end : $subscription->trial_ends_at,
+            'ends_at' => $end,
             'grace_ends_at' => null, 'cancelled_at' => null,
         ]);
         $subscription->version = ($subscription->version ?? 0) + 1;
