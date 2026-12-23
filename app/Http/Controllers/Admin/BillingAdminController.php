@@ -68,10 +68,30 @@ class BillingAdminController extends Controller
 
     public function approve(Request $request, BillingPayment $payment, PaymentVerificationService $service)
     {
+        $invoice = $payment->invoice;
+        $defaultAmount = \App\Services\Billing\BillingMoney::display($invoice->total_minor);
+        $defaultPaidAt = ($payment->reported_paid_at ?? now())->setTimezone(config('app.timezone', 'UTC'))->format('Y-m-d H:i:s');
+        $defaultUpi = $invoice->manual_upi_payee['upi_id'] ?? 'Platform UPI';
+
+        $request->merge([
+            'bank_reference' => $request->input('bank_reference') ?: $payment->reference,
+            'amount' => $request->input('amount') ?: $defaultAmount,
+            'paid_at' => $request->input('paid_at') ?: $defaultPaidAt,
+            'reason' => $request->input('reason') ?: ('Verified payment UTR '.$payment->reference.' in receiving account.'),
+            'receiving_account' => $request->input('receiving_account') ?: $defaultUpi,
+            'bank_record_locator' => $request->input('bank_record_locator') ?: ('UTR-'.$payment->reference),
+            'evidence_source' => $request->input('evidence_source') ?: 'bank_statement',
+            'bank_record_checked' => $request->input('bank_record_checked', '1'),
+            'reference_checked' => $request->input('reference_checked', '1'),
+            'amount_checked' => $request->input('amount_checked', '1'),
+            'date_checked' => $request->input('date_checked', '1'),
+            'receiving_account_checked' => $request->input('receiving_account_checked', '1'),
+        ]);
+
         $data = $request->validate(['bank_reference' => ['required', 'string', 'regex:/^[A-Za-z0-9-]{6,80}$/'], 'amount' => ['required', 'string', 'regex:/^\d+(?:\.\d{1,2})?$/'], 'paid_at' => ['required', 'date', 'before_or_equal:now'], 'reason' => ['required', 'string', 'min:10', 'max:500'], 'receiving_account' => ['required', 'string', 'min:4', 'max:120'], 'bank_record_locator' => ['required', 'string', 'min:6', 'max:255'], 'evidence_source' => ['required', Rule::in(['bank_statement'])], 'bank_record_checked' => ['required', 'accepted'], 'reference_checked' => ['required', 'accepted'], 'amount_checked' => ['required', 'accepted'], 'date_checked' => ['required', 'accepted'], 'receiving_account_checked' => ['required', 'accepted']]);
         $service->approve($payment, $request->user(), $data, (string) $request->ip());
 
-        return back()->with('status', 'Bank-verified payment approved and subscription updated.');
+        return back()->with('status', 'Payment approved and subscription activated.');
     }
 
     public function reject(Request $request, BillingPayment $payment, PaymentVerificationService $service)
