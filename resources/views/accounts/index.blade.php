@@ -120,11 +120,9 @@
                 <form method="POST" action="{{ route('accounts.toggle', $account) }}">@csrf
                     <button class="btn btn-ghost btn-sm"><x-icon name="power" class="w-4 h-4" /> {{ $account->is_active ? 'Disable' : 'Enable' }}</button>
                 </form>
-                @if ($account->orders_count === 0)
-                    <form method="POST" action="{{ route('accounts.destroy', $account) }}" class="ml-auto">@csrf @method('DELETE')
-                        <button data-confirm="Delete this UPI account?" class="btn btn-ghost btn-sm text-red-600 hover:bg-red-50 hover:text-red-700" title="Delete"><x-icon name="trash" class="w-4 h-4" /></button>
-                    </form>
-                @endif
+                <form method="POST" action="{{ route('accounts.destroy', $account) }}" class="ml-auto">@csrf @method('DELETE')
+                    <button data-confirm="Delete this UPI account? Past orders will be preserved." class="btn btn-ghost btn-sm text-red-600 hover:bg-red-50 hover:text-red-700" title="Delete"><x-icon name="trash" class="w-4 h-4" /> Delete</button>
+                </form>
             </div>
         </div>
     @endforeach

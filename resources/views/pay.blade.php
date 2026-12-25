@@ -87,7 +87,7 @@
                         @if (! empty($redirectUrl))
                             <div class="mt-6 flex flex-col items-center gap-3">
                                 <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 ring-1 ring-emerald-200 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-800">
-                                    Returning back to merchant in <span id="redirect-countdown" data-url="{{ $redirectUrl }}" class="font-mono font-bold">5</span>s…
+                                    Returning back to merchant in <span id="redirect-countdown" data-url="{{ $redirectUrl }}" class="font-mono font-bold">15</span>s…
                                 </div>
                                 <a href="{{ $redirectUrl }}" class="btn btn-primary btn-3d-primary">Return to merchant now</a>
                             </div>
@@ -300,7 +300,7 @@
     const el = document.getElementById('redirect-countdown');
     if (!el) return;
     const targetUrl = el.dataset.url;
-    let left = 5;
+    let left = 15;
     const iv = setInterval(() => {
         left -= 1;
         el.textContent = String(Math.max(0, left));

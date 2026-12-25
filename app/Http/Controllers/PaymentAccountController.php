@@ -148,11 +148,11 @@ class PaymentAccountController extends Controller
         if ($account->manualInvoices()->exists()) {
             return back()->withErrors(['account' => 'This account has subscription invoices. Disable it instead of deleting.']);
         }
-        if ($account->orders()->exists()) {
-            return back()->withErrors(['account' => 'This account has orders. Disable it instead of deleting.']);
-        }
 
-        $account->delete();
+        \Illuminate\Support\Facades\DB::transaction(function () use ($account) {
+            $account->orders()->update(['payment_account_id' => null]);
+            $account->delete();
+        });
 
         return back()->with('status', 'Account deleted.');
     }
