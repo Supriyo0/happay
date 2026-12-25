@@ -77,7 +77,14 @@
                     @if ($awaitingApproval)
                         Awaiting approval
                     @elseif ($accessEnd)
-                        <time datetime="{{ $accessEnd->toDateString() }}" @class(['billing-error' => $accessEnd->isPast()])>{{ $accessEnd->format('d M Y') }}</time>
+                        <time datetime="{{ $accessEnd->toIso8601String() }}" @class(['billing-error' => $accessEnd->isPast()])>{{ $accessEnd->format('d M Y, h:i A') }}</time>
+                        @if ($trialEnd && $trialEnd->isFuture())
+                            <div id="trial-countdown" data-ends="{{ $trialEnd->getTimestampMs() }}" class="mt-1 font-mono text-xs font-semibold text-indigo-700"></div>
+                        @elseif ($accessEnd->isPast())
+                            <div class="mt-1 text-xs font-semibold text-red-600">
+                                Suspended · <a href="{{ route('billing.index') }}" class="underline">Subscribe to restart</a>
+                            </div>
+                        @endif
                     @else
                         No expiry date
                     @endif
@@ -201,3 +208,29 @@
     @include('orders._table', ['orders' => $recentOrders])
 </div>
 @endsection
+
+@push('scripts')
+<script nonce="{{ $csp_nonce }}">
+(() => {
+    const el = document.getElementById('trial-countdown');
+    if (!el) return;
+    const endsAt = Number(el.dataset.ends || 0);
+    const render = () => {
+        const diff = Math.max(0, Math.floor((endsAt - Date.now()) / 1000));
+        if (diff <= 0) {
+            el.textContent = 'Trial expired · Suspended';
+            el.classList.remove('text-indigo-700');
+            el.classList.add('text-red-600');
+            return;
+        }
+        const d = Math.floor(diff / 86400);
+        const h = Math.floor((diff % 86400) / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        el.textContent = `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s left`;
+    };
+    render();
+    setInterval(render, 1000);
+})();
+</script>
+@endpush
