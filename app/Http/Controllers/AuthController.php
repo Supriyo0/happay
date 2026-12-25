@@ -111,12 +111,12 @@ class AuthController extends Controller
             'approval_status' => 'approved',
         ]);
         $user->regenerateApiCredentials();
-        app(\App\Services\SubscriptionManager::class)->startTrial($user, null, 'Self-signup awaiting ₹9 trial payment');
+        app(\App\Services\SubscriptionManager::class)->startTrial($user, null, 'Self-signup 7-day free trial');
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('billing.index')
-            ->with('status', 'Account created! Pay ₹9 for the 7-Day Trial Pass to activate your 7-day trial.');
+        return redirect()->route('dashboard')
+            ->with('status', 'Account created! Your 7-day free trial is now active.');
     }
 
     // ── Logout ────────────────────────────────────────────────────────────────
