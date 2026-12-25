@@ -84,7 +84,16 @@
                             @if ($order->utr)<div class="flex justify-between px-4 py-3"><dt class="text-slate-500">UTR</dt><dd class="font-mono font-medium text-slate-900">{{ $order->utr }}</dd></div>@endif
                             <div class="flex justify-between px-4 py-3"><dt class="text-slate-500">Paid at</dt><dd class="font-medium text-slate-900">{{ $order->paid_at?->format('d M Y, h:i A') }}</dd></div>
                         </dl>
-                        <p class="mt-6 text-xs text-slate-400">You can safely close this page.</p>
+                        @if (! empty($redirectUrl))
+                            <div class="mt-6 flex flex-col items-center gap-3">
+                                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 ring-1 ring-emerald-200 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                                    Returning back to merchant in <span id="redirect-countdown" data-url="{{ $redirectUrl }}" class="font-mono font-bold">5</span>s…
+                                </div>
+                                <a href="{{ $redirectUrl }}" class="btn btn-primary btn-3d-primary">Return to merchant now</a>
+                            </div>
+                        @else
+                            <p class="mt-6 text-xs text-slate-400">You can safely close this page.</p>
+                        @endif
                     </div>
                 @elseif ($order->status === 'review')
                     <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
@@ -271,8 +280,8 @@
                 const data = await res.json();
                 if (data.status !== initialStatus) {
                     const text = document.getElementById('status-text');
-                    if (text) text.textContent = data.status === 'paid' ? 'Payment received! Redirecting…' : 'Updating…';
-                    window.location.href = data.redirect || window.location.href;
+                    if (text) text.textContent = data.status === 'paid' ? 'Payment received! Confirming…' : 'Updating…';
+                    window.location.href = data.status === 'paid' ? window.location.href : (data.redirect || window.location.href);
                     return;
                 }
             }
@@ -280,6 +289,26 @@
         setTimeout(poll, pollDelay);
     };
     setTimeout(poll, pollDelay);
+})();
+</script>
+@endpush
+@endif
+@if ($order->status === 'paid' && ! empty($redirectUrl))
+@push('scripts')
+<script nonce="{{ $csp_nonce }}">
+(() => {
+    const el = document.getElementById('redirect-countdown');
+    if (!el) return;
+    const targetUrl = el.dataset.url;
+    let left = 5;
+    const iv = setInterval(() => {
+        left -= 1;
+        el.textContent = String(Math.max(0, left));
+        if (left <= 0) {
+            clearInterval(iv);
+            window.location.href = targetUrl;
+        }
+    }, 1000);
 })();
 </script>
 @endpush

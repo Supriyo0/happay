@@ -29,7 +29,10 @@ class CheckoutController extends Controller
             return redirect()->route('billing.show', $order->subscription_invoice_id);
         }
 
-        return view('pay', ['order' => $order->load('paymentAccount', 'user')]);
+        return view('pay', [
+            'order' => $order->load('paymentAccount', 'user'),
+            'redirectUrl' => $order->status === Order::PAID ? $this->redirectUrl($order) : null,
+        ]);
     }
 
     /**
